@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "index.php", "use": "vercel-php@0.7.3" }
+  ],
+  "routes": [
+    { "src": "/\\.(?!well-known).*", "status": 404 },
+    { "src": "/(.*\\.(?:php|inc|env|ini|log|sql|md|json|lock|zip|bak))$", "status": 404 },
+    {
+      "src": "/(.*)",
+      "dest": "/index.php",
+      "headers": {
+        "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+        "Cross-Origin-Opener-Policy": "same-origin"
+      }
+    }
+  ]
+}
