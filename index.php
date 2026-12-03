@@ -13,7 +13,7 @@ if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
 // ---------- CONTACT FORM SETUP ----------
 // 1) Sign up free at https://formspree.io  2) Create a form  3) Paste its URL below,
 //    e.g. "https://formspree.io/f/abcdwxyz". Leave empty to use the email-app fallback.
-$formspree = "";
+$formspree = "https://formspree.io/f/mqpqrrey";
 $formspree = preg_match('#^https://formspree\.io/f/[A-Za-z0-9]+$#', $formspree) ? $formspree : "";
 $connect = $formspree ? "https://formspree.io" : "'none'";
 
